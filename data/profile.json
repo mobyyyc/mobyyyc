@@ -1,42 +1,7 @@
 {
-  "as_of": "2026-12-12",
-  "contributions": 1038,
+  "as_of": "2026-12-13",
+  "contributions": 1046,
   "days": [
-    {
-      "count": 0,
-      "date": "2025-12-07",
-      "level": 0
-    },
-    {
-      "count": 0,
-      "date": "2025-12-08",
-      "level": 0
-    },
-    {
-      "count": 0,
-      "date": "2025-12-09",
-      "level": 0
-    },
-    {
-      "count": 0,
-      "date": "2025-12-10",
-      "level": 0
-    },
-    {
-      "count": 0,
-      "date": "2025-12-11",
-      "level": 0
-    },
-    {
-      "count": 0,
-      "date": "2025-12-12",
-      "level": 0
-    },
-    {
-      "count": 0,
-      "date": "2025-12-13",
-      "level": 0
-    },
     {
       "count": 0,
       "date": "2025-12-14",
@@ -1848,13 +1813,18 @@
       "level": 2
     },
     {
-      "count": 8,
+      "count": 9,
       "date": "2026-12-11",
       "level": 1
     },
     {
-      "count": 0,
+      "count": 7,
       "date": "2026-12-12",
+      "level": 1
+    },
+    {
+      "count": 0,
+      "date": "2026-12-13",
       "level": 0
     }
   ],
