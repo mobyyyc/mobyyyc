@@ -42,11 +42,12 @@ class CalendarTests(unittest.TestCase):
                 minimum_days=2,
             )
 
-    def test_wrong_annual_total_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "Annual total"):
-            profile.parse_calendar(
+    def test_calendar_remains_usable_when_heading_total_differs(self):
+        with self.assertWarnsRegex(UserWarning, "daily cells sum to 3"):
+            days = profile.parse_calendar(
                 calendar_fixture().replace("<h2>3", "<h2>4"), minimum_days=2
             )
+        self.assertEqual([day["count"] for day in days], [0, 3])
 
     def test_date_gap_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "date gap"):

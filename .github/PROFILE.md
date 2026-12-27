@@ -10,7 +10,7 @@ python3 -m unittest discover -s tests -v
 
 ## Contribution calendar
 
-The calendar uses daily counts from GitHub's public past-year contribution calendar. Anonymized private counts may appear if the account publicly enables them. The snapshot lives in `data/profile.json`. Incomplete calendars or mismatched totals fail the refresh and preserve the previous artwork.
+The calendar uses daily counts from GitHub's public past-year contribution calendar. Anonymized private counts may appear if the account publicly enables them. The snapshot lives in `data/profile.json`. Incomplete or invalid daily data fails the refresh and preserves the previous artwork. If GitHub's heading differs from the sum of the daily cells, the refresh logs a warning and uses the daily counts.
 
 ## Artwork
 

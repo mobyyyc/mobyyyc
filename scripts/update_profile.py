@@ -12,6 +12,7 @@ import math
 from pathlib import Path
 import re
 import urllib.request
+import warnings
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,8 +103,15 @@ def parse_calendar(source, minimum_days=300):
         ):
             raise ValueError("Calendar date gap")
     match = re.search(r"([\d,]+)\s+contributions\s+in the last year", source)
-    if match and sum(day["count"] for day in days) != int(match[1].replace(",", "")):
-        raise ValueError("Annual total mismatch")
+    if match:
+        heading_total = int(match[1].replace(",", ""))
+        calendar_total = sum(day["count"] for day in days)
+        if heading_total != calendar_total:
+            warnings.warn(
+                f"GitHub reports {heading_total:,} contributions in the heading, "
+                f"but the daily cells sum to {calendar_total:,}. Using the daily cells.",
+                stacklevel=2,
+            )
     return days
 
 
